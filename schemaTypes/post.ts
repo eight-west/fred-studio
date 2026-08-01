@@ -129,6 +129,14 @@ export const post = defineType({
   ],
   orderings: [
     {
+      title: 'Site order',
+      name: 'sitePosition',
+      by: [
+        { field: 'position', direction: 'asc' },
+        { field: 'publishedAt', direction: 'asc' }
+      ]
+    },
+    {
       title: 'Newest first',
       name: 'publishedAtDesc',
       by: [{ field: 'publishedAt', direction: 'desc' }]
