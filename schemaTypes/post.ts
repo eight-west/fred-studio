@@ -67,7 +67,7 @@ export const post = defineType({
       name: 'featured',
       title: 'Show on the landing page',
       description:
-        'Puts this post in the Research section of the landing page. Up to six show there, in the same order as the index. With none ticked the section falls back to the first six posts.',
+        'Puts this post in the Research section of the landing page. Up to four show there, in the same order as the index. With none ticked the section falls back to the first four posts.',
       type: 'boolean',
       initialValue: false,
       group: 'meta'
