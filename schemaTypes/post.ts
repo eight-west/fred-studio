@@ -64,6 +64,15 @@ export const post = defineType({
       validation: rule => rule.required()
     }),
     defineField({
+      name: 'featured',
+      title: 'Show on the landing page',
+      description:
+        'Puts this post in the Research section of the landing page. Up to six show there, in the same order as the index. With none ticked the section falls back to the first six posts.',
+      type: 'boolean',
+      initialValue: false,
+      group: 'meta'
+    }),
+    defineField({
       name: 'position',
       title: 'Order in the list',
       description:
