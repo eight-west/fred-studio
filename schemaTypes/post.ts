@@ -58,7 +58,7 @@ export const post = defineType({
       name: 'publishedAt',
       title: 'Published at',
       description:
-        'Controls ordering on the index and visibility — the post stays hidden until this time has passed. Not shown to readers.',
+        'Controls visibility — the post stays hidden until this time has passed. Also the fallback ordering for posts with no explicit order. Not shown to readers.',
       type: 'datetime',
       group: 'meta',
       validation: rule => rule.required()
