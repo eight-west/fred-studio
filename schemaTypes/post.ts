@@ -76,7 +76,7 @@ export const post = defineType({
       name: 'displayDate',
       title: 'Display date',
       description:
-        'The date readers see on the card and the post. Leave empty to use the published date.',
+        'The date reported to search engines as the publication date, and used for the sitemap. Not rendered on the site. Leave empty to use the published date.',
       type: 'date',
       options: { dateFormat: 'YYYY-MM-DD' },
       group: 'meta'
