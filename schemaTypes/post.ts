@@ -1,4 +1,4 @@
-import { defineArrayMember, defineField, defineType } from 'sanity';
+import { defineField, defineType } from 'sanity';
 
 export const post = defineType({
   name: 'post',
@@ -38,60 +38,10 @@ export const post = defineType({
     defineField({
       name: 'body',
       title: 'Body',
-      type: 'array',
+      description:
+        'Markdown. Headings (##) become the table of contents. Blockquotes starting with [!NOTE], [!WARNING], [!TIP] or [!CAUTION] become callouts.',
+      type: 'markdown',
       group: 'content',
-      of: [
-        defineArrayMember({
-          type: 'block',
-          styles: [
-            { title: 'Normal', value: 'normal' },
-            { title: 'Heading', value: 'h2' },
-            { title: 'Subheading', value: 'h3' },
-            { title: 'Minor heading', value: 'h4' },
-            { title: 'Quote', value: 'blockquote' }
-          ],
-          lists: [
-            { title: 'Bullet', value: 'bullet' },
-            { title: 'Numbered', value: 'number' }
-          ],
-          marks: {
-            decorators: [
-              { title: 'Bold', value: 'strong' },
-              { title: 'Italic', value: 'em' },
-              { title: 'Code', value: 'code' }
-            ],
-            annotations: [
-              {
-                name: 'link',
-                title: 'Link',
-                type: 'object',
-                fields: [
-                  {
-                    name: 'href',
-                    title: 'URL',
-                    type: 'url',
-                    validation: (rule: any) =>
-                      rule.uri({
-                        scheme: ['http', 'https', 'mailto'],
-                        allowRelative: true
-                      })
-                  }
-                ]
-              }
-            ]
-          }
-        }),
-        defineArrayMember({ type: 'callout' }),
-        defineArrayMember({ type: 'code' }),
-        defineArrayMember({
-          type: 'image',
-          options: { hotspot: true },
-          fields: [
-            { name: 'alt', title: 'Alt text', type: 'string' },
-            { name: 'caption', title: 'Caption', type: 'string' }
-          ]
-        })
-      ],
       validation: rule => rule.required()
     }),
     defineField({
