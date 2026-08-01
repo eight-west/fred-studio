@@ -152,6 +152,16 @@ export const post = defineType({
     }
   ],
   preview: {
-    select: { title: 'title', subtitle: 'publishedAt', media: 'heroImage' }
+    select: {
+      title: 'title',
+      subtitle: 'publishedAt',
+      media: 'heroImage',
+      featured: 'featured'
+    },
+    prepare: ({ title, subtitle, media, featured }) => ({
+      title: featured ? `★ ${title}` : title,
+      subtitle,
+      media
+    })
   }
 });
