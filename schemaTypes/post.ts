@@ -57,11 +57,20 @@ export const post = defineType({
     defineField({
       name: 'publishedAt',
       title: 'Published at',
-      description: 'The post stays hidden until this date has passed.',
+      description:
+        'Controls ordering on the index and visibility — the post stays hidden until this time has passed. Not shown to readers.',
       type: 'datetime',
       group: 'meta',
-      initialValue: () => new Date().toISOString(),
       validation: rule => rule.required()
+    }),
+    defineField({
+      name: 'displayDate',
+      title: 'Display date',
+      description:
+        'The date readers see on the card and the post. Leave empty to use the published date.',
+      type: 'date',
+      options: { dateFormat: 'YYYY-MM-DD' },
+      group: 'meta'
     }),
     defineField({
       name: 'updatedAt',
