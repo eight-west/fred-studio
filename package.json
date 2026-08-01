@@ -1,0 +1,22 @@
+{
+  "name": "biofred-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sanity Studio for the FRED blog",
+  "scripts": {
+    "dev": "sanity dev",
+    "start": "sanity start",
+    "build": "sanity build",
+    "deploy": "sanity deploy"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sanity": "^3.57.0",
+    "styled-components": "^6.1.12"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "typescript": "^5.5.4"
+  }
+}
