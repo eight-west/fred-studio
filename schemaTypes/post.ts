@@ -36,6 +36,16 @@ export const post = defineType({
       validation: rule => rule.required().max(300)
     }),
     defineField({
+      name: 'heroImage',
+      title: 'Hero image',
+      description:
+        'Shown on the blog index card and at the top of the post. If left empty the card falls back to the first image in the body.',
+      type: 'image',
+      options: { hotspot: true },
+      group: 'content',
+      fields: [{ name: 'alt', title: 'Alt text', type: 'string' }]
+    }),
+    defineField({
       name: 'body',
       title: 'Body',
       description:
@@ -107,6 +117,6 @@ export const post = defineType({
     }
   ],
   preview: {
-    select: { title: 'title', subtitle: 'publishedAt', media: 'ogImage' }
+    select: { title: 'title', subtitle: 'publishedAt', media: 'heroImage' }
   }
 });
