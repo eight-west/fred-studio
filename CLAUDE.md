@@ -5,15 +5,20 @@ forest biomass procurement in California. Posts are pasted into a CMS and render
 markdown pipeline. **Only the syntax listed below renders. Anything else is silently dropped or
 degraded, so do not use it.**
 
+Use the **humanizer skill** when drafting. The prose must not read as machine-written.
+
 ## Output format
 
-For each post give me four things, clearly separated:
+For each post give me five things, clearly separated:
 
 1. **Title** — under 60 characters. Not a paper title; a sentence a person would click.
 2. **Slug** — lowercase, hyphenated, no leading slash. e.g. `road-network-circuity`
-3. **Excerpt** — one or two sentences, under 300 characters. Appears on the index and as the
-   search-result and link-preview description. Make it say something, not "In this post we…"
-4. **Body** — markdown, in a fenced block so I can copy it cleanly.
+3. **Excerpt** — one or two sentences, under 300 characters. Appears on the index card and as
+   the search-result and link-preview description. Make it say something, not "In this post we…"
+4. **Hero image suggestion** — one line describing what the lead image should show. I upload it
+   in the CMS; it appears on the index card and at the top of the post. If you instead put an
+   image URL as the first line of the body it becomes the card image automatically.
+5. **Body** — markdown, in a fenced block so I can copy it cleanly.
 
 ## Supported markdown
 
@@ -35,6 +40,12 @@ For each post give me four things, clearly separated:
 | `> [!TIP]` | Tip callout |
 | `> [!CAUTION]` | Caution callout |
 | `![alt](url "Caption")` **alone on its own line** | figure with caption |
+
+**Images and the index card.** Every post shows a card on `/blog` with an image on top at 16:9.
+The card image is, in order of preference: the **Hero image** field in the CMS, or failing that
+the **first image in the body**. A post with neither still renders, just with an empty panel —
+so give every post an image. Always write real alt text; it is read aloud by screen readers and
+used when the image fails to load.
 
 Highlightable code languages: `bash`, `json`, `python`, `sql`, `yaml`, `javascript`,
 `typescript`. Anything else still renders, just unstyled.
