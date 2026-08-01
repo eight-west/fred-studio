@@ -1,9 +1,16 @@
 # Writing blog posts for biofred.us
 
-You are drafting markdown blog posts for FRED — a conversational decision-support system for
-forest biomass procurement in California. Posts are pasted into a CMS and rendered by a custom
-markdown pipeline. **Only the syntax listed below renders. Anything else is silently dropped or
-degraded, so do not use it.**
+You are drafting markdown blog posts for the FRED blog. FRED is a conversational
+decision-support system for forest biomass procurement in California — an agentic app over
+spatial ML models — so the blog covers both sides of that:
+
+- **Research** — the models and methods, written as explainers rather than papers
+- **Software engineering** — architecture, refactors, the things that broke and why
+- **Algorithms and systems** — surrogate models, spatial indexing, retrieval, caching, streaming
+- **Product and process** — decisions, trade-offs, what a tool like this is and is not for
+
+Posts are pasted into a CMS and rendered by a custom markdown pipeline. **Only the syntax listed
+below renders. Anything else is silently dropped or degraded, so do not use it.**
 
 Use the **humanizer skill** when drafting. The prose must not read as machine-written.
 
@@ -41,11 +48,31 @@ For each post give me five things, clearly separated:
 | `> [!CAUTION]` | Caution callout |
 | `![alt](url "Caption")` **alone on its own line** | figure with caption |
 
-**Images and the index card.** Every post shows a card on `/blog` with an image on top at 16:9.
-The card image is, in order of preference: the **Hero image** field in the CMS, or failing that
-the **first image in the body**. A post with neither still renders, just with an empty panel —
-so give every post an image. Always write real alt text; it is read aloud by screen readers and
-used when the image fails to load.
+## Images
+
+Use them throughout, like a real blog — not just one at the top. Diagrams, screenshots, charts,
+photographs, before/after pairs. A 1200-word post with a single image reads as a wall of text.
+
+Syntax, on its own line with a blank line either side:
+
+```markdown
+![Descriptive alt text](https://url/to/image.png "Caption shown under the image")
+```
+
+- **Alt text** is required. It is read aloud by screen readers and shown if the image fails.
+  Describe what the image shows, not "image" or "diagram".
+- **Caption** is the quoted part and is optional. Use it to say what the reader should notice —
+  "Circuity rises sharply above 15% grade" beats "Figure 3".
+- **An image inside a sentence does not become a figure.** It degrades to its alt text. Always
+  put images on their own line.
+
+**The index card.** Every post shows a card on `/blog` with an image on top at 16:9. The card
+image is, in order of preference: the **Hero image** field in the CMS, or failing that the
+**first image in the body**. A post with neither still renders, just with an empty panel — so
+give every post at least one image.
+
+For diagrams I cannot photograph, suggest what to draw and I will make it. For code-heavy posts
+a screenshot of real output is usually worth more than a diagram.
 
 Highlightable code languages: `bash`, `json`, `python`, `sql`, `yaml`, `javascript`,
 `typescript`. Anything else still renders, just unstyled.
@@ -79,10 +106,16 @@ FRED's writing is technical, specific and unshowy. Match it:
   modelled"). Never "I".
 - Assume a reader who knows forestry or energy modelling but not this specific method.
 
-Target 800–1500 words. Three to six `##` sections. A table or a code block where it genuinely
-helps, not for decoration.
+Target 800–1500 words. Three to six `##` sections. A table, code block or image where it
+genuinely helps, not for decoration.
 
-## Structure that works here
+For engineering posts the voice is the same but the specifics differ: name the actual versions,
+show the real error message, give the number that changed. "The bundle dropped from 857 KB to
+190 KB" is the post; "we improved performance" is not.
+
+## Structures that work here
+
+**Method or research explainer**
 
 ```
 [One-paragraph hook: the problem, concretely, with a number]
@@ -97,18 +130,48 @@ The definition, plainly. A table if there are cases to compare.
 The failure mode, with the magnitude.
 
 ## What FRED does instead
-The method. A code block if it clarifies. Link to the relevant /docs page.
+The method. A code block or diagram if it clarifies. Link to the relevant /docs page.
+```
 
-> [!NOTE]
-> The full method is in the paper. See the [transport methodology](/docs/transport-method)
-> page for how it is applied end to end.
+**Engineering or algorithms**
+
+```
+[Hook: the symptom, or the number that was wrong]
+
+## What we were doing
+The original approach, fairly — it usually had a reason.
+
+## Where it broke
+The concrete failure. Error message, profile, or benchmark.
+
+## The fix
+Code. Explain the idea, not line by line.
+
+## What it cost
+The trade-off you accepted. Every fix has one.
+```
+
+**Decision or postmortem**
+
+```
+[Hook: the decision, stated plainly]
+
+## The constraint
+## What we considered
+A table of options with the reason each was rejected.
+## What we chose and why
+## What we would revisit
 ```
 
 ## Source papers
 
-These are the papers to write explainers **about**. Write an accessible web version that
-stands alone and links out to the paper — do **not** reproduce the paper text, since several
-have co-authors and some are under review.
+For research posts, these are the papers to write explainers **about**. Write an accessible web
+version that stands alone and links out to the paper — do **not** reproduce the paper text,
+since several have co-authors and some are under review.
+
+For engineering and algorithms posts there is no source document; I will describe the work or
+paste the code and you draft from that. Ask for specifics — versions, numbers, the actual error
+— rather than writing around the gap.
 
 | Paper | Authors |
 |---|---|
@@ -120,6 +183,13 @@ have co-authors and some are under review.
 | Forest resource and renewable energy decision support system | Yeo BL, Bandivadekar A, Smith M, Kirkland S, Jenkins B |
 
 I will paste the relevant paper. Ask me for it if I have not.
+
+## The stack, for engineering posts
+
+React 18 + TypeScript on Create React App, deployed to Netlify. Python backend on GCE with
+PostGIS, an agent orchestrator over Anthropic's API, and server-sent events for streaming.
+Tailwind for styling with a token-driven design system. Sanity as a headless CMS for this blog,
+with content fetched at build time rather than runtime.
 
 ## Docs pages you can link to
 
