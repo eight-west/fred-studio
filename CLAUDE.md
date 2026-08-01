@@ -60,11 +60,30 @@ For each post give me five things, clearly separated:
    body, not a CMS field.
 5. **Body** — markdown, in a fenced block so I can copy it cleanly.
 
-Then, after the five, two more things:
+Then, after the five, three more things:
 
 6. **Image specs** — one entry per `IMAGE_n` token in the body. See below.
 7. **Flags** — anything uncertain: numbers that conflict between chapters, constructed URLs that
    need checking, claims that need a citation I have not supplied.
+8. **Where it sits** — if this post belongs at a particular point in a sequence, say which posts
+   it should come after. See Ordering.
+
+## Ordering
+
+The index is not a feed. Posts are read as a series, so the order is deliberate rather than
+chronological.
+
+Each post has an **Order in the list** field, a number. Lower comes first. A post with no number
+falls in behind every numbered one, oldest published date first. So:
+
+- Leave the number empty and the blog reads forward in time, which is the sensible default for a
+  post that does not depend on another.
+- Set numbers when a post only makes sense after another one — a method explainer that assumes the
+  surrogate post, say. Number the whole dependent run, not just one of them.
+- Leave gaps: 10, 20, 30. Inserting a post later then costs one number, not a renumber.
+
+The published date still controls *visibility* — a post stays hidden until that time has passed —
+so it is not a place to encode sequence.
 
 ## Supported markdown
 
