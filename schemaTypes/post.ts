@@ -64,6 +64,15 @@ export const post = defineType({
       validation: rule => rule.required()
     }),
     defineField({
+      name: 'position',
+      title: 'Order in the list',
+      description:
+        'Where this post sits on the index. Lower numbers come first. Leave it empty and the post falls in behind the numbered ones, oldest first.',
+      type: 'number',
+      group: 'meta',
+      validation: rule => rule.min(0).integer()
+    }),
+    defineField({
       name: 'displayDate',
       title: 'Display date',
       description:
