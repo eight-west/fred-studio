@@ -87,9 +87,9 @@ so it is not a place to encode sequence.
 
 ## The landing page
 
-The Research section of the landing page shows up to six posts. Tick **Show on the landing page**
-on the ones that belong there; they appear in the same order as the index. Tick none and it falls
-back to the first six.
+The Research section of the landing page shows up to four posts, two to a row. Tick **Show on the
+landing page** on the ones that belong there; they appear in the same order as the index. Tick none
+and it falls back to the first four.
 
 Pick posts that stand on their own. A reader landing on the site has no context, so a post that
 opens by assuming an earlier one is a poor first thing to meet.
