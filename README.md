@@ -1,60 +1,112 @@
 # FRED Studio
 
-The editing surface for the blog at `biofred.us/blog`. Deployed separately from the
-site — it triggers neither the Netlify build (`base = "frontend"`) nor the frontend CI
-(`paths: frontend/**`).
+The editing surface for the blog at [biofred.us/blog](https://biofred.us/blog).
+
+This is a [Sanity](https://www.sanity.io) Studio: content schema and authoring
+brief, no application code. The site that renders the content lives in
+[`eight-west/fred`](https://github.com/eight-west/fred).
+
+Deployed at **[biofred.sanity.studio](https://biofred.sanity.studio)**.
 
 ## Setup
 
 ```bash
-cd studio
-cp .env.example .env          # fill in SANITY_STUDIO_PROJECT_ID
+git clone https://github.com/eight-west/fred-studio.git
+cd fred-studio
 npm install
+cp .env.example .env          # fill in SANITY_STUDIO_PROJECT_ID
 npm run dev                   # http://localhost:3333
 ```
+
+The project ID comes from [sanity.io/manage](https://www.sanity.io/manage). It
+is not a secret — it appears in the public dataset URL — but it stays out of the
+repository so the Studio can point at a different project without a code change.
+
+If the dev server starts but nothing loads, check it bound to IPv4. It has
+defaulted to `[::1]` before; `npm run dev -- --host 0.0.0.0` fixes it.
 
 ## Deploy
 
 ```bash
-npm run deploy                # publishes to <project>.sanity.studio
+npm run deploy                # publishes to biofred.sanity.studio
 ```
 
-Invite editors from [sanity.io/manage](https://sanity.io/manage) → Members. They sign in
-by email and never need a GitHub account or repo access.
+**Schema changes only reach editors after a deploy.** Adding a field and
+forgetting this step is the usual reason a new field does not appear.
 
-## Publishing pipeline
+Invite editors at [sanity.io/manage](https://www.sanity.io/manage) → Members.
+They sign in by email and need neither a GitHub account nor repository access —
+which is the point of the Studio being separate.
+
+## How content reaches the site
 
 ```
 publish in Studio
-  → Sanity webhook (GROQ filter: _type == "post")
-  → POST to the Netlify build hook
-  → frontend prebuild runs scripts/fetch-content.mjs
-  → post JSON written to public/content/blog/
+      │
+      ▼   GROQ webhook, filtered to _type == "post"
+Netlify build hook
+      │
+      ▼   npm run prebuild
+scripts/fetch-content.mjs        in eight-west/fred, queries this schema
+      │
+      ▼
+public/content/blog/*.json       read by the site at runtime
 ```
 
-Add the webhook at **sanity.io/manage → API → Webhooks**, pointing at the same build hook
-URL used by `.github/workflows/frontend-ci.yml` (`NETLIFY_BUILD_HOOK_URL`).
+Content is fetched at **build time**, not runtime. A post appears on the site
+when the triggered build finishes, not the moment it is published.
 
-Set `SANITY_PROJECT_ID` and `SANITY_DATASET` in Netlify's environment variables so the
-build fetches real content. Without them the build falls back to the fixtures in
-`frontend/scripts/fixtures/blog/`, which is what keeps CI green.
+The webhook is configured at sanity.io/manage → API → Webhooks and points at the
+same Netlify build hook the site's CI uses. The site build needs
+`SANITY_PROJECT_ID` and `SANITY_DATASET` set in Netlify; without them it falls
+back to committed fixtures, which is what keeps CI green without credentials.
 
-## Drafts
+## The schema is a contract
 
-The free plan allows public datasets only. Drafts live in the same dataset as
-`drafts.<id>` documents and are readable by anyone who knows the project ID. The build
-query filters them out, so they never reach the site — but do not put anything sensitive
-in an unpublished draft.
+`schemaTypes/post.ts` defines fields that `fetch-content.mjs` in the site repo
+queries **by name**: `slug`, `excerpt`, `publishedAt`, `position`, `featured`,
+`displayDate`, `updatedAt`, `author`, `tags`, `heroImage`, `body`, and the SEO
+fields.
+
+Now that the two live in separate repositories, nothing mechanically stops a
+rename here from breaking the site. **Renaming or removing a field is a breaking
+change** — land the corresponding change in `eight-west/fred` first.
+
+Two behaviours worth knowing before you edit the schema:
+
+- **Changing a field's type does not migrate existing documents.** Switching
+  `body` from Portable Text to markdown once left published posts holding the
+  old shape, and the editor crashed on load trying to read it. Repairing that
+  needed the mutation API, because the document could no longer be opened in the
+  UI.
+- **The dataset is public.** Sanity's free plan offers nothing else, so drafts
+  are readable by anyone with the project ID. The site's build query filters
+  drafts out, but it cannot make them private. Do not draft anything sensitive.
 
 ## Schema
 
 | Type | Purpose |
-|------|---------|
-| `post` | The blog post. Content / Metadata / SEO field groups. |
+|---|---|
+| `post` | A blog post. Content / Metadata / SEO field groups. |
 | `author` | Referenced by posts; name and role. |
-| `callout` | Note / Warning / Tip / Caution box, inserted from the body editor's menu. |
-| `code` | Code block with optional language and filename. |
 
-Body content maps onto the site's existing Prose primitives at build time. Adding a new
-block type means adding it here **and** in `frontend/src/Platform/Content/` — the `Block`
-union in `types.ts` and the switch in `Blocks.tsx`.
+`body` is **markdown**, edited with `sanity-plugin-markdown` and parsed in Node
+at build time. Callouts, code blocks, tables and figures come from markdown
+syntax rather than from schema types — see [`CLAUDE.md`](CLAUDE.md) for what
+renders.
+
+Adding a new block type means changing the markdown converter and the renderer
+in `eight-west/fred`, not this repository.
+
+## Writing posts
+
+[`CLAUDE.md`](CLAUDE.md) is the authoring brief: supported markdown, images and
+captions, how ordering and the landing-page selection work, and the house style.
+Read it before writing — only the syntax listed there renders, and anything else
+is silently dropped.
+
+## Licence
+
+Source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE), the
+same terms as [`eight-west/fred`](https://github.com/eight-west/fred).
+Commercial use is a separate licence — contact@biofred.us.
